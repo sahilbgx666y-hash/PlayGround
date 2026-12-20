@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101513" />
+  <title>OUTLAND — Tactical Battle Royale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="world"></canvas>
+    <div class="scene-vignette"></div>
+
+    <section id="lobby" class="screen lobby-screen">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Outland home"><span class="brand-mark"><i></i><i></i><i></i></span><span>OUTLAND<span class="brand-sub">FIELD OPERATIONS</span></span></a>
+        <div class="top-center"><span class="season-tag">SEASON 04</span><span class="top-divider"></span><span class="online-status"><i></i> SERVERS OPERATIONAL</span></div>
+        <div class="profile"><div class="profile-info"><strong>RAVEN_07</strong><span>LVL 42 <b>·</b> <span class="rank">GOLD II</span></span></div><div class="avatar">R</div><button class="icon-btn" id="settingsQuick" aria-label="Settings">⚙</button></div>
+      </header>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-tab="play">PLAY <span class="nav-line"></span></button>
+        <button class="nav-item" data-tab="character">CHARACTER</button>
+        <button class="nav-item" data-tab="loadout">LOADOUT</button>
+        <button class="nav-item" data-tab="vault">VAULT</button>
+        <button class="nav-item" data-tab="settings">SETTINGS</button>
+      </nav>
+
+      <div class="lobby-content">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-rule"></span> DROP. ADAPT. SURVIVE.</div>
+          <h1>THE ISLAND<br/><span>IS YOURS.</span></h1>
+          <p>Outlast the field. The operation starts when you do.</p>
+          <button class="operator-link" id="operatorBtn"><span class="operator-mini">01</span><span><b>OPERATOR</b><small>SELECT YOUR SPECIALIST</small></span><span class="chevron">↗</span></button>
+        </div>
+        <div class="lobby-controls">
+          <div class="selection-row">
+            <button class="map-card" id="mapSelector"><span class="map-card-top"><span class="tiny-label">DEPLOYMENT AREA</span><span class="map-index">01 / 03</span></span><strong id="mapName">ISLAND TOWN</strong><span class="map-desc" id="mapDesc">COASTAL REGION · CLEAR SKIES</span><span class="map-card-bottom"><span class="map-dots"><i class="selected"></i><i></i><i></i></span><span class="change-map">CHANGE MAP　↗</span></span></button>
+            <button class="mode-card" id="modeSelector"><span class="tiny-label">GAME MODE</span><strong id="modeName">BATTLE ROYALE</strong><span class="mode-desc" id="modeDesc">CLASSIC · SQUAD</span><span class="mode-arrow">⌄</span></button>
+          </div>
+          <div class="queue-row"><div class="queue-info"><span class="tiny-label">SQUAD STATUS</span><div class="squad-slots"><span class="squad-slot filled">R</span><span class="squad-slot">+</span><span class="squad-slot">+</span><span class="squad-slot">+</span><span class="squad-label">SOLO QUEUE <b>·</b> 1 / 4</span></div></div><button id="inviteBtn" class="invite-btn">＋ &nbsp;INVITE</button></div>
+          <button class="start-btn" id="startBtn"><span class="start-emblem">▶</span><span class="start-copy"><strong>DEPLOY</strong><small>FIND A MATCH</small></span><span class="start-arrow">→</span></button>
+          <div class="queue-foot"><span><i class="green-dot"></i> MATCHMAKING READY</span><span>EST. WAIT <b>00:08</b></span></div>
+        </div>
+      </div>
+
+      <div class="rotation-controls"><button id="rotateLeft" aria-label="Rotate left">↶</button><span>DRAG TO ROTATE</span><button id="rotateRight" aria-label="Rotate right">↷</button></div>
+      <div class="lobby-footer"><span>BUILD 0.4.28 <b>·</b> REGION: EU-WEST</span><span class="footer-links"><button>PATCH NOTES</button><button>COMMUNITY</button><button>SUPPORT</button></span><span class="copyright">© 2025 OUTLAND OPERATIONS</span></div>
+      <aside class="event-card"><span class="event-overline">LIMITED OPERATION</span><strong>IRON HORIZON</strong><span>New contracts available</span><button id="eventBtn">VIEW EVENT　↗</button></aside>
+    </section>
+
+    <section id="matchmaking" class="overlay-screen hidden"><div class="match-card"><div class="spinner"></div><span class="eyebrow">SEARCHING FOR OPERATORS</span><h2>ASSEMBLING<br/>THE SQUAD</h2><p id="matchStatus">Connecting to regional server...</p><div class="match-stats"><div><small>MODE</small><b id="matchMode">BATTLE ROYALE</b></div><div><small>MAP</small><b id="matchMap">ISLAND TOWN</b></div><div><small>PLAYERS</small><b id="matchPlayers">1 / 50</b></div></div><button id="cancelMatch">CANCEL SEARCH</button></div></section>
+
+    <section id="gameHud" class="screen game-screen hidden">
+      <div class="hud-top-left"><div class="match-pill"><span class="live-dot"></span> LIVE OPERATION <b id="matchClock">00:00</b></div><div class="zone-warning hidden" id="zoneWarning">⚠ &nbsp; SAFE ZONE IS SHRINKING</div></div>
+      <div class="hud-top-center"><div class="phase-label" id="phaseLabel">INSERTION PHASE</div><div class="phase-sub" id="phaseSub">ELIMINATE HOSTILES · BE THE LAST SQUAD</div></div>
+      <div class="hud-top-right"><div class="survivors"><span>OPERATORS</span><strong id="survivorCount">50</strong></div><div class="kills"><span>ELIMINATIONS</span><strong id="killCount">0</strong></div><button class="map-toggle" id="mapToggle" title="Open tactical map (M)">⌖</button><div class="mini-map" id="miniMap"><canvas id="miniMapCanvas" width="180" height="180"></canvas><span class="map-north">N</span></div></div>
+      <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i></div>
+      <div class="center-notice" id="centerNotice"></div>
+      <div class="hud-bottom-left"><div class="player-card"><div class="player-avatar">R</div><div><b>RAVEN_07</b><span>GOLD II · LVL 42</span></div><div class="ping"><i></i> 32ms</div></div><div class="health-row"><span>HP</span><div class="health-track"><i id="healthFill"></i></div><b id="healthText">100</b></div><div class="armor-row"><span>ARMOR</span><div class="armor-track"><i id="armorFill"></i></div><b id="armorText">75</b></div><div class="status-row"><span>⌁ &nbsp; <b id="staminaText">100</b></span><span>VEST <b>II</b></span><span>HELMET <b>II</b></span></div></div>
+      <div class="hud-bottom-center"><div class="weapon-panel"><div class="weapon-meta"><span class="weapon-type" id="weaponType">ASSAULT RIFLE</span><span class="weapon-name" id="weaponName">M4A1</span></div><div class="ammo-count"><strong id="ammoCurrent">30</strong><span>/ <b id="ammoReserve">120</b></span></div><div class="ammo-bar" id="ammoBar"></div><div class="weapon-shortcuts"><span class="selected">1</span><span>2</span><span>3</span></div></div><div class="hud-hints"><kbd>W A S D</kbd> MOVE <kbd>SHIFT</kbd> SPRINT <kbd>C</kbd> CROUCH <kbd>R</kbd> RELOAD</div></div>
+      <div class="hud-bottom-right"><div class="quick-items"><button class="quick-item" id="medkitBtn"><span>＋</span><b id="medkitCount">2</b><small>MEDKIT <kbd>Q</kbd></small></button><button class="quick-item" id="grenadeBtn"><span>◉</span><b id="grenadeCount">3</b><small>FRAG <kbd>G</kbd></small></button><button class="quick-item" id="smokeBtn"><span>◌</span><b id="smokeCount">2</b><small>SMOKE</small></button></div><div class="interaction-prompt hidden" id="interactionPrompt">[F] PICK UP <b>5.56MM AMMO</b></div></div>
+      <div class="mobile-controls"><div class="joystick" id="joystick"><div class="joy-knob"></div></div><button id="mobileAim">◎</button><button id="mobileFire">FIRE</button><button id="mobileJump">↑</button></div>
+      <div class="map-overlay hidden" id="mapOverlay"><div class="map-overlay-head"><span>TACTICAL MAP <small>— <b id="mapOverlayName">ISLAND TOWN</b></small></span><button id="closeMap">×</button></div><canvas id="largeMapCanvas" width="700" height="700"></canvas><div class="map-legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-zone"></i> SAFE ZONE</span><span><i class="legend-ping"></i> PING</span><button id="placeMarker">PLACE MARKER [MOUSE]</button></div></div>
+      <div class="pause-panel hidden" id="pausePanel"><div class="eyebrow">OPERATION PAUSED</div><h2>TAKE A BREATH.</h2><p>You can return to the fight whenever you're ready.</p><button class="resume-btn" id="resumeBtn">RESUME OPERATION</button><button class="leave-btn" id="leaveBtn">RETURN TO LOBBY</button></div>
+      <div class="results-panel hidden" id="resultsPanel"><div class="eyebrow">OPERATION COMPLETE</div><h2 id="resultTitle">MISSION OVER</h2><div class="result-score"><span>ELIMINATIONS</span><b id="resultKills">0</b></div><button class="resume-btn" id="resultsLobbyBtn">RETURN TO LOBBY</button></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+    <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal"><button class="modal-close" id="modalClose">×</button><div class="eyebrow" id="modalEyebrow">OPERATION</div><h2 id="modalTitle">SELECT</h2><div id="modalBody"></div></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
